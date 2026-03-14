@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Cumpleaños Anas</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Georgia, serif;
+background:linear-gradient(135deg,#ffd6e7,#ffe9c9);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.book{
+position:relative;
+width:90%;
+max-width:420px;
+height:620px;
+perspective:2000px;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+padding:30px;
+box-sizing:border-box;
+text-align:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+
+transition:transform 1s;
+transform-origin:left;
+
+backface-visibility:hidden;
+-webkit-backface-visibility:hidden;
+}
+
+.page img{
+width:210px;
+border-radius:12px;
+margin:auto;
+box-shadow:0 6px 12px rgba(0,0,0,0.2);
+}
+
+.page h1{
+color:#ff4f81;
+}
+
+.page p{
+font-size:16px;
+line-height:1.6;
+}
+
+.page.flipped{
+transform:rotateY(-180deg);
+}
+
+/* orden de páginas */
+
+#page1{z-index:7;}
+#page2{z-index:6;}
+#page3{z-index:5;}
+#page4{z-index:4;}
+#page5{z-index:3;}
+#page6{z-index:2;}
+#page7{z-index:1;}
+
+.navigation{
+position:absolute;
+bottom:-60px;
+width:100%;
+text-align:center;
+z-index:1000;
+}
+
+button{
+background:#ff4f81;
+border:none;
+color:white;
+font-size:22px;
+padding:12px 22px;
+border-radius:30px;
+cursor:pointer;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+button:hover{
+background:#ff2f6d;
+}
+
+.music-btn{
+position:absolute;
+top:10px;
+right:10px;
+font-size:14px;
+padding:6px 12px;
+background:#444;
+z-index:1000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="playMusic()">🎵 Música</button>
+
+<div class="book">
+
+<div class="page" id="page1">
+<h1>🎉 Feliz Cumpleaños 🎉</h1>
+<p>Hoy es un día muy especial porque hace 24 años nació una persona importante llamada <b>Anas</b> 😁🤗</p>
+</div>
+
+<div class="page" id="page2">
+<img src="bebe.jpg">
+<p>Con el paso del tiempo fue creciendo, un niño feliz, jugando junto a su padre y hermana, construyendo anécdotas y sueños.</p>
+</div>
+
+<div class="page" id="page3">
+<img src="nino.jpg">
+<p>Sabemos que este camino no es nada fácil, la vida nos da pruebas para que aprendamos de ellas.</p>
+</div>
+
+<div class="page" id="page4">
+<img src="actual.jpg">
+<p>Y ahora podemos ver a un chico con grandes virtudes, del cual sus padres están orgullosos.</p>
+</div>
+
+<div class="page" id="page5">
+<p>La vida me permitió conocerte (porque antes planeaba eliminar mi cuenta de HelloTalk 😅).</p>
+</div>
+
+<div class="page" id="page6">
+<p>Solo decirte que continúes luchando por lo que realmente quieres lograr en esta vida.</p>
+</div>
+
+<div class="page" id="page7">
+<h1>✨ Mis mejores deseos ✨</h1>
+<p>
+Estaré para ti hasta el momento que me permitas hacerlo.<br><br>
+Con cariño,<br>
+<b>Astrido</b> 😄
+</p>
+</div>
+
+<div class="navigation">
+<button onclick="nextPage()">➡️</button>
+</div>
+
+</div>
+
+<script>
+
+let page = 1;
+const totalPages = 7;
+
+function nextPage(){
+
+if(page <= totalPages){
+
+document.getElementById("page"+page).classList.add("flipped");
+
+page++;
+
+}
+
+}
+
+function playMusic(){
+
+let music = document.getElementById("music");
+
+music.play();
+
+}
+
+window.onload = function(){
+
+let music = document.getElementById("music");
+
+music.play().catch(()=>{});
+
+}
+
+</script>
+
+</body>
+</html>
